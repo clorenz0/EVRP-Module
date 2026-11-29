@@ -60,3 +60,28 @@ def train_surrogate(X, y, groups, n_estimators=300, random_state=0):
     model.fit(X, y)
     metrics["r2_train"] = float(r2_score(y, model.predict(X)))
     return model, metrics
+
+
+def load_or_train_surrogate(X, y, groups, csv_path, cache_dir, tag="", retrain=False, **kw):
+    """Como train_surrogate, pero guarda el modelo (joblib) y sus metricas (JSON) en cache_dir y los
+    reutiliza mientras no cambien el CSV, las columnas ni los hiperparametros. Con random_state fijo
+    el modelo cargado es identico al que se entrenaria, asi que las cifras no cambian."""
+    import hashlib, json, os, joblib, sklearn
+    h = hashlib.sha256(open(csv_path, "rb").read())
+    h.update(json.dumps([tag, list(X.columns), sorted(kw.items()), sklearn.__version__]).encode())
+    key = h.hexdigest()
+    model_path = os.path.join(cache_dir, "surrogate.joblib")
+    meta_path = os.path.join(cache_dir, "surrogate_metrics.json")
+    if not retrain and os.path.exists(model_path) and os.path.exists(meta_path):
+        with open(meta_path, encoding="utf-8") as f:
+            meta = json.load(f)
+        if meta.get("key") == key:
+            print(f"Sustituto cargado de {model_path} (CSV sin cambios; --retrain para reentrenar)")
+            return joblib.load(model_path), meta["metrics"]
+    model, metrics = train_surrogate(X, y, groups, **kw)
+    os.makedirs(cache_dir, exist_ok=True)
+    joblib.dump(model, model_path)
+    with open(meta_path, "w", encoding="utf-8") as f:
+        json.dump({"key": key, "csv": os.path.abspath(csv_path), "tag": tag, "metrics": metrics}, f, indent=2)
+    print(f"Sustituto entrenado y guardado en {model_path}")
+    return model, metrics

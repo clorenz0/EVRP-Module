@@ -20,6 +20,8 @@ y, si se quieren mas filas con eventos distintos (requiere SUMO y OSRM; ~minutos
     python run_xai.py generate --algorithm SUMO_REPLAN --rows 40 --out explainability/data/sim_gen.csv
 
 Requisitos para explain: pip install scikit-learn shap pandas matplotlib
+El sustituto se guarda en --out (surrogate.joblib + surrogate_metrics.json) y se reutiliza mientras el CSV no cambie;
+--retrain fuerza a entrenarlo de nuevo.
 Se ejecuta desde la raiz del repo, con el servidor OSRM (o las matrices en instances_data/osrm_cache).
 """
 import argparse
@@ -38,11 +40,12 @@ def cmd_generate(args):
 def cmd_explain(args):
     from explainability import report
     from explainability.explainers import EXPLAINERS
-    from explainability.surrogate import load_dataset, train_surrogate
+    from explainability.surrogate import load_dataset, load_or_train_surrogate
 
     X, y, groups, df = load_dataset(args.data, target=args.target, algorithm=args.algorithm)
     print(f"Datos: {len(X)} corridas validas, {X.shape[1]} variables explicativas")
-    model, metrics = train_surrogate(X, y, groups)
+    model, metrics = load_or_train_surrogate(X, y, groups, args.data, args.out,
+                                             tag=f"{args.target}|{args.algorithm}", retrain=args.retrain)
     explainer = EXPLAINERS[args.method]()
     explanation = explainer.explain(model, X)
 
@@ -134,6 +137,7 @@ def main():
     e.add_argument("--method", default="shap", choices=["shap"])
     e.add_argument("--row", type=int, default=None, help="indice de una corrida a explicar de forma local")
     e.add_argument("--out", default=os.path.join("explainability", "out"))
+    e.add_argument("--retrain", action="store_true", help="ignorar el sustituto guardado en --out y reentrenarlo")
     e.set_defaults(func=cmd_explain)
 
     args = ap.parse_args()
