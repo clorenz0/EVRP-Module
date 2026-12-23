@@ -53,16 +53,10 @@ T12,30,PATH_CHEAPEST_ARC + ACO,congestion,aco,WITH,quebec_30c_6ev_4cs_WITH_feedb
 T12,30,PATH_CHEAPEST_ARC + ACO,congestion,aco,NO,quebec_30c_6ev_4cs_NO_feedback_20261028_113325.txt,154.953,9150.0,0
 T12,30,SEQUENTIAL_CHEAPEST_INSERTION + GLS,congestion,ortools,WITH,quebec_30c_6ev_4cs_WITH_feedback_20261028_115542.txt,172.274,11520.0,0
 T12,30,SEQUENTIAL_CHEAPEST_INSERTION + GLS,congestion,ortools,NO,quebec_30c_6ev_4cs_NO_feedback_20261028_120400.txt,154.613,9176.0,0
-T13,50,PATH_CHEAPEST_ARC + ACO,accident,ortools,WITH,quebec_50c_5ev_5cs_WITH_feedback_20261028_150147.txt,247.777,9918.0,0
-T13,50,PATH_CHEAPEST_ARC + ACO,accident,ortools,NO,quebec_50c_5ev_5cs_NO_feedback_20261028_150315.txt,253.593,9853.0,0
 T13,50,PATH_CHEAPEST_ARC + ACO,accident,aco,WITH,quebec_50c_5ev_5cs_WITH_feedback_20261028_150355.txt,238.145,9982.0,0
 T13,50,PATH_CHEAPEST_ARC + ACO,accident,aco,NO,quebec_50c_5ev_5cs_NO_feedback_20261028_150536.txt,253.593,9853.0,0
-T13,50,PATH_CHEAPEST_ARC + ACO,closure,ortools,WITH,quebec_50c_5ev_5cs_WITH_feedback_20261028_150617.txt,262.508,10647.0,0
-T13,50,PATH_CHEAPEST_ARC + ACO,closure,ortools,NO,quebec_50c_5ev_5cs_NO_feedback_20261028_150742.txt,253.593,9853.0,0
 T13,50,PATH_CHEAPEST_ARC + ACO,closure,aco,WITH,quebec_50c_5ev_5cs_WITH_feedback_20261028_150823.txt,238.145,9982.0,0
 T13,50,PATH_CHEAPEST_ARC + ACO,closure,aco,NO,quebec_50c_5ev_5cs_NO_feedback_20261028_151006.txt,253.593,9853.0,0
-T13,50,PATH_CHEAPEST_ARC + ACO,congestion,ortools,WITH,quebec_50c_5ev_5cs_WITH_feedback_20261028_151044.txt,267.098,10891.0,0
-T13,50,PATH_CHEAPEST_ARC + ACO,congestion,ortools,NO,quebec_50c_5ev_5cs_NO_feedback_20261028_151209.txt,240.567,9344.0,0
 T13,50,PATH_CHEAPEST_ARC + ACO,congestion,aco,WITH,quebec_50c_5ev_5cs_WITH_feedback_20261028_151250.txt,228.365,9558.0,0
 T13,50,PATH_CHEAPEST_ARC + ACO,congestion,aco,NO,quebec_50c_5ev_5cs_NO_feedback_20261028_151428.txt,240.567,9344.0,0
 T13,50,SEQUENTIAL_CHEAPEST_INSERTION + GLS,accident,ortools,WITH,quebec_50c_5ev_5cs_WITH_feedback_20261028_151506.txt,246.887,9590.0,0
@@ -111,15 +105,10 @@ T12,70,SEQUENTIAL_CHEAPEST_INSERTION + GLS,congestion,ortools,WITH,quebec_70c_9e
 T12,70,SEQUENTIAL_CHEAPEST_INSERTION + GLS,congestion,ortools,NO,quebec_70c_9ev_9cs_NO_feedback_20261029_001918.txt,331.819,18677.0,0
 T12,90,SEQUENTIAL_CHEAPEST_INSERTION + GLS,congestion,ortools,WITH,quebec_90c_10ev_10cs_WITH_feedback_20261029_002756.txt,354.849,10925.0,0
 T12,90,SEQUENTIAL_CHEAPEST_INSERTION + GLS,congestion,ortools,NO,quebec_90c_10ev_10cs_NO_feedback_20261029_003025.txt,381.37,11816.0,0
-T13,100,PATH_CHEAPEST_ARC + ACO,accident,ortools,WITH,quebec_100c_12ev_12cs_WITH_feedback_20261029_003744.txt,410.115,16886.0,0
-T13,100,PATH_CHEAPEST_ARC + ACO,accident,ortools,NO,quebec_100c_12ev_12cs_NO_feedback_20261029_004533.txt,335.34,12182.0,0
 T13,100,PATH_CHEAPEST_ARC + ACO,accident,aco,WITH,quebec_100c_12ev_12cs_WITH_feedback_20261029_004733.txt,315.317,12519.0,0
 T13,100,PATH_CHEAPEST_ARC + ACO,accident,aco,NO,quebec_100c_12ev_12cs_NO_feedback_20261029_005603.txt,335.34,12182.0,0
-T13,100,PATH_CHEAPEST_ARC + ACO,closure,ortools,WITH,quebec_100c_12ev_12cs_WITH_feedback_20261029_005720.txt,409.368,16944.0,0
-T13,100,PATH_CHEAPEST_ARC + ACO,closure,ortools,NO,quebec_100c_12ev_12cs_NO_feedback_20261029_010253.txt,335.34,12182.0,0
 T13,100,PATH_CHEAPEST_ARC + ACO,closure,aco,WITH,quebec_100c_12ev_12cs_WITH_feedback_20261029_010404.txt,315.303,12500.0,0
 T13,100,PATH_CHEAPEST_ARC + ACO,closure,aco,NO,quebec_100c_12ev_12cs_NO_feedback_20261029_011027.txt,335.34,12182.0,0
-T13,100,PATH_CHEAPEST_ARC + ACO,congestion,ortools,NO,quebec_100c_12ev_12cs_NO_feedback_20261029_011359.txt,334.655,12171.0,0
 T13,100,PATH_CHEAPEST_ARC + ACO,congestion,aco,WITH,quebec_100c_12ev_12cs_WITH_feedback_20261029_011514.txt,315.751,12544.0,0
 T13,100,PATH_CHEAPEST_ARC + ACO,congestion,aco,NO,quebec_100c_12ev_12cs_NO_feedback_20261029_012145.txt,334.655,12171.0,0
 T13,100,SEQUENTIAL_CHEAPEST_INSERTION + GLS,accident,ortools,WITH,quebec_100c_12ev_12cs_WITH_feedback_20261029_012256.txt,472.913,17949.0,0
@@ -134,16 +123,10 @@ T13,100,SEQUENTIAL_CHEAPEST_INSERTION + GLS,congestion,ortools,WITH,quebec_100c_
 T13,100,SEQUENTIAL_CHEAPEST_INSERTION + GLS,congestion,ortools,NO,quebec_100c_12ev_12cs_NO_feedback_20261029_020530.txt,525.104,20145.0,0
 T13,100,ACO,congestion,aco,WITH,quebec_100c_12ev_12cs_WITH_feedback_20261029_020644.txt,323.302,12360.0,0
 T13,100,ACO,congestion,aco,NO,quebec_100c_12ev_12cs_NO_feedback_20261029_021331.txt,341.127,12466.0,0
-T13,30,PATH_CHEAPEST_ARC + ACO,accident,ortools,WITH,quebec_30c_6ev_4cs_WITH_feedback_20261029_085300.txt,157.515,7091.0,0
-T13,30,PATH_CHEAPEST_ARC + ACO,accident,ortools,NO,quebec_30c_6ev_4cs_NO_feedback_20261029_090047.txt,157.26,6782.0,0
 T13,30,PATH_CHEAPEST_ARC + ACO,accident,aco,WITH,quebec_30c_6ev_4cs_WITH_feedback_20261029_090700.txt,151.886,7291.0,0
 T13,30,PATH_CHEAPEST_ARC + ACO,accident,aco,NO,quebec_30c_6ev_4cs_NO_feedback_20261029_091436.txt,157.26,6782.0,0
-T13,30,PATH_CHEAPEST_ARC + ACO,closure,ortools,WITH,quebec_30c_6ev_4cs_WITH_feedback_20261029_092041.txt,157.515,7091.0,0
-T13,30,PATH_CHEAPEST_ARC + ACO,closure,ortools,NO,quebec_30c_6ev_4cs_NO_feedback_20261029_092756.txt,157.26,6782.0,0
 T13,30,PATH_CHEAPEST_ARC + ACO,closure,aco,WITH,quebec_30c_6ev_4cs_WITH_feedback_20261029_093354.txt,151.886,7291.0,0
 T13,30,PATH_CHEAPEST_ARC + ACO,closure,aco,NO,quebec_30c_6ev_4cs_NO_feedback_20261029_094127.txt,157.26,6782.0,0
-T13,30,PATH_CHEAPEST_ARC + ACO,congestion,ortools,WITH,quebec_30c_6ev_4cs_WITH_feedback_20261029_094727.txt,151.651,9776.0,0
-T13,30,PATH_CHEAPEST_ARC + ACO,congestion,ortools,NO,quebec_30c_6ev_4cs_NO_feedback_20261029_095444.txt,154.953,9150.0,0
 T13,30,PATH_CHEAPEST_ARC + ACO,congestion,aco,WITH,quebec_30c_6ev_4cs_WITH_feedback_20261029_100359.txt,151.651,9776.0,0
 T13,30,PATH_CHEAPEST_ARC + ACO,congestion,aco,NO,quebec_30c_6ev_4cs_NO_feedback_20261029_101618.txt,154.953,9150.0,0
 T13,30,SEQUENTIAL_CHEAPEST_INSERTION + GLS,accident,ortools,WITH,quebec_30c_6ev_4cs_WITH_feedback_20261029_102508.txt,151.75,7316.0,0
@@ -158,13 +141,10 @@ T13,30,SEQUENTIAL_CHEAPEST_INSERTION + GLS,congestion,ortools,WITH,quebec_30c_6e
 T13,30,SEQUENTIAL_CHEAPEST_INSERTION + GLS,congestion,ortools,NO,quebec_30c_6ev_4cs_NO_feedback_20261029_113908.txt,154.613,9176.0,0
 T13,30,ACO,congestion,aco,WITH,quebec_30c_6ev_4cs_WITH_feedback_20261029_114640.txt,151.912,9760.0,0
 T13,30,ACO,congestion,aco,NO,quebec_30c_6ev_4cs_NO_feedback_20261029_115502.txt,155.221,9123.0,0
-T13,40,PATH_CHEAPEST_ARC + ACO,accident,ortools,NO,quebec_40c_4ev_6cs_NO_feedback_20261029_143218.txt,263.534,9217.0,0
 T13,40,PATH_CHEAPEST_ARC + ACO,accident,aco,WITH,quebec_40c_4ev_6cs_WITH_feedback_20261029_143342.txt,195.63,6910.0,0
 T13,40,PATH_CHEAPEST_ARC + ACO,accident,aco,NO,quebec_40c_4ev_6cs_NO_feedback_20261029_143637.txt,263.534,9217.0,0
-T13,40,PATH_CHEAPEST_ARC + ACO,closure,ortools,NO,quebec_40c_4ev_6cs_NO_feedback_20261029_144055.txt,263.534,9217.0,0
 T13,40,PATH_CHEAPEST_ARC + ACO,closure,aco,WITH,quebec_40c_4ev_6cs_WITH_feedback_20261029_144220.txt,195.617,6926.0,0
 T13,40,PATH_CHEAPEST_ARC + ACO,closure,aco,NO,quebec_40c_4ev_6cs_NO_feedback_20261029_144513.txt,263.534,9217.0,0
-T13,40,PATH_CHEAPEST_ARC + ACO,congestion,ortools,NO,quebec_40c_4ev_6cs_NO_feedback_20261029_144928.txt,261.914,9040.0,0
 T13,40,PATH_CHEAPEST_ARC + ACO,congestion,aco,WITH,quebec_40c_4ev_6cs_WITH_feedback_20261029_145051.txt,192.922,6806.0,0
 T13,40,PATH_CHEAPEST_ARC + ACO,congestion,aco,NO,quebec_40c_4ev_6cs_NO_feedback_20261029_145343.txt,261.914,9040.0,0
 T13,40,SEQUENTIAL_CHEAPEST_INSERTION + GLS,accident,ortools,WITH,quebec_40c_4ev_6cs_WITH_feedback_20261029_145505.txt,190.952,7302.0,0
@@ -179,3 +159,9 @@ T13,40,SEQUENTIAL_CHEAPEST_INSERTION + GLS,congestion,ortools,WITH,quebec_40c_4e
 T13,40,SEQUENTIAL_CHEAPEST_INSERTION + GLS,congestion,ortools,NO,quebec_40c_4ev_6cs_NO_feedback_20261029_151528.txt,196.632,6664.0,0
 T13,40,ACO,congestion,aco,WITH,quebec_40c_4ev_6cs_WITH_feedback_20261029_151649.txt,191.889,7083.0,0
 T13,40,ACO,congestion,aco,NO,quebec_40c_4ev_6cs_NO_feedback_20261029_151947.txt,260.882,9285.0,0
+T12,350,ACO,congestion,aco,WITH,quebec_350c_40ev_30cs_WITH_feedback_20261029_222433.txt,1506.843,89201.0,0
+T12,350,ACO,congestion,aco,NO,quebec_350c_40ev_30cs_NO_feedback_20261030_055502.txt,1476.616,89225.0,0
+T12,350,PATH_CHEAPEST_ARC + ACO,congestion,aco,WITH,quebec_350c_40ev_30cs_WITH_feedback_20261030_062144.txt,1513.687,84953.0,0
+T12,350,PATH_CHEAPEST_ARC + ACO,congestion,aco,NO,quebec_350c_40ev_30cs_NO_feedback_20261030_075336.txt,1491.289,83302.0,0
+T12,350,SEQUENTIAL_CHEAPEST_INSERTION + GLS,congestion,ortools,WITH,quebec_350c_40ev_30cs_WITH_feedback_20261030_105215.txt,1708.882,101844.0,0
+T12,350,SEQUENTIAL_CHEAPEST_INSERTION + GLS,congestion,ortools,NO,quebec_350c_40ev_30cs_NO_feedback_20261030_123932.txt,1515.883,88305.0,0
