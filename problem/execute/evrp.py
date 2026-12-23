@@ -583,7 +583,7 @@ def complete_dropped_clients(data, manager, routing, assignment, search_paramete
 
 
 class _Repair:
-    """Rutas en ids ORIGINALES (cada estacion = una parada) y operadores de reparacion sobre ellas."""
+    """Rutas en idss."""
 
     def __init__(self, data, manager, routing, assignment):
         dm, n = data['distance_matrix'], data['num_locations']

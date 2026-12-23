@@ -490,12 +490,155 @@ def _parse_evrp_json(file_path):
     return num_vehicles, vehicle_capacity, locations, demands, charging_stations, charging_station_names
 
 
+def _parse_vrprep_xml(file_path):
+    """
+    Parsea una instancia de la literatura en XML VRP-REP (Felipe et al., 2014):
+        <instance>
+          <network><nodes><node id="i" type="t"><cx/><cy/></node>...</nodes><links>...</links></network>
+          <fleet><vehicle_profile number="K"><capacity>Q</capacity>...</vehicle_profile></fleet>
+          <requests><request node="i"><quantity>q</quantity>...</request>...</requests>
+        </instance>
+    type 0 = depósito, 1 = cliente, 2 = estación de carga. El depósito puede ser cualquier id (en Felipe es el
+    último), así que se reordena: depósito en 0, luego clientes y luego estaciones.
+    Se ignoran <links> (longitudes ya redondeadas), tiempos de servicio, tecnologías de recarga y max_travel_time.
+    """
+    root = ET.parse(file_path).getroot()
+
+    depot = None
+    customers = []
+    stations = []
+    for node in root.findall('./network/nodes/node'):
+        node_id = node.get('id')
+        point = (float(node.findtext('cx')), float(node.findtext('cy')))
+        node_type = node.get('type')
+        if node_type == '0':
+            depot = point
+        elif node_type == '1':
+            customers.append((node_id, point))
+        elif node_type == '2':
+            stations.append((node_id, point))
+
+    quantities = {r.get('node'): float(r.findtext('quantity', '0')) for r in root.findall('./requests/request')}
+
+    num_vehicles = vehicle_capacity = None
+    profile = root.find('./fleet/vehicle_profile')
+    if profile is not None:
+        num_vehicles = int(profile.get('number'))
+        vehicle_capacity = int(float(profile.findtext('capacity')))
+
+    if depot is None:
+        raise ValueError(f"No se encontró el depósito (node type=\"0\") en '{file_path}'.")
+
+    locations = [depot]
+    demands = [0]
+    for node_id, point in customers:
+        locations.append(point)
+        demands.append(int(quantities.get(node_id, 0)))
+
+    charging_stations = []
+    charging_station_names = {}
+    for node_id, point in stations:
+        node_index = len(locations)
+        locations.append(point)
+        demands.append(0)
+        charging_stations.append(node_index)
+        charging_station_names[node_index] = f"CS_{node_id}"
+
+    return num_vehicles, vehicle_capacity, locations, demands, charging_stations, charging_station_names
+
+
+def _parse_gvrp_txt(file_path):
+    """
+    Parsea una instancia GVRP de columnas fijas (conjuntos GVRP200/GVRP400):
+        NN  NK  NR NTR    VEL    BMAX    CPOW TIMEMAX QMAX F0CHAR F0VEHIC   (cabecera, línea siguiente = valores)
+        CUSTOMERS:        NO. XCOORD. YCOORD. DEMAND SERVICE_TIME
+        RECHARGE POINTS:  NO. XCOORD. YCOORD. T0CHAR TECHNOLOGIES   (NO. 0 = depósito; el resto = estaciones)
+        TECHNOLOGY KINDS: ...
+    De la cabecera se usan NK (vehículos) y QMAX (capacidad). Se ignoran velocidad, batería (BMAX/CPOW se pasan
+    como parámetros), tiempos de servicio y tecnologías de recarga.
+    """
+    with open(file_path, 'r', encoding='utf-8', errors='replace') as f:
+        lines = [line.strip() for line in f]
+
+    header = None
+    customers = []
+    recharge = []
+    section = None
+    for index, line in enumerate(lines):
+        if not line:
+            continue
+        upper = line.upper()
+        if upper.startswith('NN ') and header is None:
+            names = line.split()
+            values = lines[index + 1].split()
+            header = dict(zip(names, values))
+            continue
+        if upper.startswith('CUSTOMERS:'):
+            section = 'customers'
+            continue
+        if upper.startswith('RECHARGE POINTS:'):
+            section = 'recharge'
+            continue
+        if upper.startswith('TECHNOLOGY KINDS:') or upper == 'END':
+            section = None
+            continue
+        fields = line.split()
+        if section is None or not fields or not fields[0].isdigit():
+            continue  # líneas de títulos de columnas
+        if section == 'customers' and len(fields) >= 4:
+            customers.append(((float(fields[1]), float(fields[2])), int(float(fields[3]))))
+        elif section == 'recharge' and len(fields) >= 3:
+            recharge.append((int(fields[0]), (float(fields[1]), float(fields[2]))))
+
+    num_vehicles = vehicle_capacity = None
+    if header is not None:
+        num_vehicles = int(float(header['NK']))
+        vehicle_capacity = int(float(header['QMAX']))
+
+    depot = next((point for number, point in recharge if number == 0), None)
+    if depot is None:
+        raise ValueError(f"No se encontró el depósito (RECHARGE POINTS, NO. 0) en '{file_path}'.")
+
+    locations = [depot]
+    demands = [0]
+    for point, demand in customers:
+        locations.append(point)
+        demands.append(demand)
+
+    charging_stations = []
+    charging_station_names = {}
+    for number, point in recharge:
+        if number == 0:
+            continue
+        node_index = len(locations)
+        locations.append(point)
+        demands.append(0)
+        charging_stations.append(node_index)
+        charging_station_names[node_index] = f"CS_{number}"
+
+    return num_vehicles, vehicle_capacity, locations, demands, charging_stations, charging_station_names
+
+
 _EVRP_PARSERS = {
     '.txt': _parse_evrp_txt,
     '.xml': _parse_evrp_xml,
     '.csv': _parse_evrp_csv,
     '.json': _parse_evrp_json,
 }
+
+
+def _select_evrp_parser(file_path, ext):
+    """Elige el lector por el contenido: un mismo formato (XML o TXT) puede organizar los datos de otra forma
+    en las instancias de la literatura."""
+    if ext == '.xml':
+        if ET.parse(file_path).getroot().tag == 'instance':
+            return _parse_vrprep_xml
+    elif ext == '.txt':
+        with open(file_path, 'r', encoding='utf-8', errors='replace') as f:
+            head = f.read(2000)
+        if '$ DATA SECTIONS' in head or 'CUSTOMERS:' in head:
+            return _parse_gvrp_txt
+    return _EVRP_PARSERS.get(ext)
 
 
 def read_file_evrp(file_path, distance_type=None, vehicle_max_time=None,
@@ -507,6 +650,9 @@ def read_file_evrp(file_path, distance_type=None, vehicle_max_time=None,
         .csv  → una tabla con columna 'tipo' (PROBLEMA, DEPOSITO, CLIENTE, ESTACION)
         .json → claves 'problema', 'deposito', 'clientes', 'estaciones_de_carga'
     Los cuatro formatos describen los mismos datos; ver los parsers _parse_evrp_* para el detalle.
+    Instancias de la literatura (se detectan por el contenido, ver _select_evrp_parser):
+        .xml con raíz <instance> → XML VRP-REP de Felipe et al. (_parse_vrprep_xml)
+        .txt con 'CUSTOMERS:'    → TXT de columnas fijas de GVRP (_parse_gvrp_txt)
 
     Parámetros de batería eléctrica (OBLIGATORIOS, no tienen relación con la
     carga de mercancía del vehículo):
@@ -541,7 +687,7 @@ def read_file_evrp(file_path, distance_type=None, vehicle_max_time=None,
     fuel_consumption_rate = float(vehicle_speed)  # consumo eléctrico
 
     ext = os.path.splitext(file_path)[1].lower()
-    parser = _EVRP_PARSERS.get(ext)
+    parser = _select_evrp_parser(file_path, ext) if ext in _EVRP_PARSERS else None
     if parser is None:
         raise ValueError(
             f"Formato de instancia EVRP no soportado: '{ext}' (archivo '{file_path}'). "

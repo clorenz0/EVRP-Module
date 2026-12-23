@@ -19,7 +19,11 @@ def calculate_distance(point_1, point_2, distance_type=None, integer=False):
             "usa distance.osrm_client.get_osrm_matrix(locations)."
         )
     if distance_type == DistanceType.EUCLIDEAN:
-        result = math.sqrt((point_2[0] - point_1[0]) ** 2 + (point_2[1] - point_1[1]) ** 2) + 0.5
+        result = math.sqrt((point_2[0] - point_1[0]) ** 2 + (point_2[1] - point_1[1]) ** 2)
+        # El +0.5 solo sirve para redondear al entero mas cercano (nint de TSPLIB) cuando se pide entero;
+        # en modo decimal la distancia queda exacta.
+        if integer:
+            result += 0.5
     elif distance_type == DistanceType.MANHATTAN or not distance_type:
         result = abs(point_1[0] - point_2[0]) + abs(point_1[1] - point_2[1])
     elif distance_type == DistanceType.HAVERSINE:
